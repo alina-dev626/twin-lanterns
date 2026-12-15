@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏮%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud" class="hidden">
+    <button id="btn-menu" class="hud-btn" title="Back to scenes (Esc)">☰ Scenes</button>
+    <div id="hud-level">
+      <div id="hud-level-name">Harbor Dawn</div>
+      <div id="hud-found-dots"></div>
+    </div>
+    <div id="hud-remaining" title="Differences still hiding">
+      <span id="remaining-num">7</span><span id="remaining-label">LEFT TO FIND</span>
+    </div>
+    <div id="hud-timer-wrap">
+      <div id="hud-timer">2:30</div>
+      <div id="timer-bar"><div id="timer-fill"></div></div>
+    </div>
+    <div id="hud-score-wrap">
+      <div id="hud-score">0</div>
+      <div id="hud-combo"></div>
+    </div>
+    <button id="btn-hint" class="hud-btn" title="Reveal one difference (H) — costs 150 pts">💡 Hint ×3</button>
+    <button id="btn-zoom" class="hud-btn" title="Magnifier lens (Z)">🔍 Zoom</button>
+    <button id="btn-pause" class="hud-btn" title="Pause (P)">⏸</button>
+    <button id="btn-mute" class="hud-btn" title="Sound on/off">🔊</button>
+  </header>
+
+  <main id="stage" class="hidden">
+    <figure class="panel" id="panel-left">
+      <figcaption>ORIGINAL</figcaption>
+      <div class="canvas-stack">
+        <canvas class="scene" width="640" height="480"></canvas>
+        <canvas class="overlay" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="vs-badge">≠</div>
+    <figure class="panel" id="panel-right">
+      <figcaption>THE TWIN</figcaption>
+      <div class="canvas-stack">
+        <canvas class="scene" width="640" height="480"></canvas>
+        <canvas class="overlay" width="640" height="480"></canvas>
+      </div>
+    </figure>
+    <div id="toast"></div>
+    <canvas id="lens" width="220" height="220" class="hidden"></canvas>
+  </main>
+
+  <section id="menu">
+    <div id="menu-card">
+      <div id="menu-lanterns">🏮 🏮</div>
+      <h1>Twin Lanterns</h1>
+      <p id="menu-sub">Six painted scenes, each with a twin that is <em>almost</em> identical.
+        Hunt every difference before the lanterns burn out — click either picture to mark a find.
+        Wrong guesses cost 5 seconds. Chain quick finds to raise your combo.</p>
+      <div id="menu-stats"></div>
+      <div id="level-grid"></div>
+      <p id="menu-keys">Mouse / touch to mark · <b>H</b> hint · <b>Z</b> magnifier · <b>Arrows + Enter</b> keyboard hunt · <b>P</b> pause</p>
+    </div>
+  </section>
+
+  <section id="overlay-screen" class="hidden">
+    <div id="overlay-card"></div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
