@@ -137,7 +137,7 @@ function updateHud() {
   $('hud-score').textContent = game.score.toLocaleString();
   $('hud-combo').textContent = game.combo >= 2 ? `🔥 combo ×${Math.min(game.combo, 5)}` : '';
   const hintBtn = $('btn-hint');
-  hintBtn.textContent = `💡 Hint ×${game.hintsLeft}`;
+  hintBtn.textContent = `💡 Hint ×${game.hintsLeft} (−${HINT_COST})`;
   hintBtn.disabled = game.hintsLeft <= 0 || game.over;
   [...$('hud-found-dots').children].forEach((dot, i) => {
     dot.classList.toggle('found', i < game.found.size);
@@ -260,6 +260,7 @@ function finishLevel(won) {
         <div><span>Misses / hints</span><b>${game.misses} / ${game.hintsUsed}</b></div>
         <div><span>Score</span><b>${game.score.toLocaleString()}</b></div>
       </div>
+      <p class="star-rule">★★★ needs: no hints · ≤1 miss · ≥30% time left</p>
       <div class="btn-row">
         ${last ? '' : `<button class="big-btn" id="ov-next">Next scene →</button>`}
         <button class="ghost-btn" id="ov-replay">↻ Replay</button>
@@ -328,6 +329,10 @@ function frame(now) {
     const sec = Math.ceil(game.timeLeft);
     if (sec <= 10 && sec > 0 && sec !== game.lastTickSec) { game.lastTickSec = sec; sfx.tick(); }
     if (game.combo > 0 && now - game.lastFindAt > COMBO_WINDOW) game.combo = 0;
+    if (game.combo >= 2) {
+      const left = Math.max(0, (COMBO_WINDOW - (now - game.lastFindAt)) / 1000);
+      $('hud-combo').textContent = `🔥 combo ×${Math.min(game.combo, 5)} · ${left.toFixed(1)}s`;
+    }
     if (game.timeLeft <= 0) { game.timeLeft = 0; updateHud(); finishLevel(false); }
     else updateHud();
   }

@@ -190,3 +190,5 @@ button { font-family: inherit; cursor: pointer; }
   #menu-card h1 { font-size: 42px; }
 }
 @media (max-width: 520px) { #level-grid { grid-template-columns: 1fr; } }
+
+.star-rule{opacity:.75;font-size:.85em;margin:.4em 0}
