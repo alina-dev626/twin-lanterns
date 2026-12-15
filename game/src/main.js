@@ -14,6 +14,7 @@ const MISS_SCORE_PENALTY = 25;
 const HINT_COST = 150;
 const FIND_BASE = 100;
 const TIME_BONUS_PER_SEC = 10;
+const HIT_PAD = 8;              // extra panel px of click tolerance beyond each radius
 
 let save = loadSave();
 let game = null;          // active run state, null on the menu
@@ -112,7 +113,7 @@ function startLevel(index) {
     dots.appendChild(dot);
   });
   $('btn-zoom').classList.remove('active');
-  toast(`${level.diffs.length} differences hide in the twin — good hunting!`);
+  toast(`Click either picture — find ${level.diffs.length} differences!`);
   updateHud();
   cancelAnimationFrame(rafId);
   lastFrame = performance.now();
@@ -161,7 +162,7 @@ function markAt(panel, x, y) {
   for (const diff of game.level.diffs) {
     if (game.found.has(diff.id)) continue;
     const dist = Math.hypot(diff.x - x, diff.y - y);
-    if (dist <= diff.r && dist < bestDist) { best = diff; bestDist = dist; }
+    if (dist <= diff.r + HIT_PAD && dist < bestDist) { best = diff; bestDist = dist; }
   }
   if (best) {
     const now = performance.now();
@@ -181,7 +182,7 @@ function markAt(panel, x, y) {
   }
   // clicking an already-found difference is free; anything else is a miss
   for (const diff of game.level.diffs) {
-    if (game.found.has(diff.id) && Math.hypot(diff.x - x, diff.y - y) <= diff.r) return 'already';
+    if (game.found.has(diff.id) && Math.hypot(diff.x - x, diff.y - y) <= diff.r + HIT_PAD) return 'already';
   }
   game.misses += 1;
   game.combo = 0;
